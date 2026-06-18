@@ -1,0 +1,96 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>FDI CALCULATOR</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet" integrity="sha384-sRIl4kxILFvY47J16cr9ZwB07vP4J8+LH7qKQnuqkuIAvNWLzeN8tE5YBujZqJLB" crossorigin="anonymous">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js" integrity="sha384-FKyoEForCGlyvwx9Hj09JcYn3nv7wiPVlz7YYwJrWVcXK/BmnVDxM+D2scQbITxI" crossorigin="anonymous"></script>
+ 
+  
+</head>
+<body>
+
+    <h1 align="center">FDI Intrest Calculator</h1>
+    <label for="range4" class="form-label"><h2>Principal Amount</h2></label>
+<input type="range" class="form-range" min="5000" max="1000000" value="50" id="range4" style="width:'60%';">
+<output for="range4" id="rangeValue" aria-hidden="true"></output>
+
+<script>
+  // This is an example script, please modify as needed
+  const rangeInput = document.getElementById('range4');
+  const rangeOutput = document.getElementById('rangeValue');
+
+  // Set initial value
+  rangeOutput.textContent = rangeInput.value;
+
+  rangeInput.addEventListener('input', function() {
+    rangeOutput.textContent = this.value;
+  });
+</script>
+
+<br><br>
+<label for="TimeRate" class="form-label"><h2>Time in Years</h2></label>
+<input type="range" class="form-range" min="1" max="10" step="1" value="1" id="TimeRate">
+<output for="TimeRate" id="TimeValue" aria-hidden="true"></output>
+
+<script>
+  const TimeSlider = document.getElementById('TimeRate');
+  const TimeOutput = document.getElementById('TimeValue');
+
+  // Set initial value
+  TimeOutput.textContent = TimeSlider.value +"Year";
+
+  // Update on input
+  TimeSlider.addEventListener('input', function() {
+    TimeOutput.textContent = this.value + "Years";
+  });
+</script>
+
+
+
+<br><br>
+<label for="interestRate" class="form-label"><h2>Rate of Interest (%)</h2></label>
+<input type="range" class="form-range" min="0" max="20" step="0.1" value="5" id="interestRate">
+<output for="interestRate" id="interestRateValue" aria-hidden="true"></output>
+
+<script>
+  const interestSlider = document.getElementById('interestRate');
+  const interestOutput = document.getElementById('interestRateValue');
+
+  // Set initial value
+  interestOutput.textContent = interestSlider.value + "%";
+
+  // Update on input
+  interestSlider.addEventListener('input', function() {
+    interestOutput.textContent = this.value + "%";
+  });
+</script>
+<br>
+<!-- Calculate Button -->
+<button type="button" class="btn btn-primary" style="margin-left: 500px;" id="calcBtn">Calculate</button>
+
+<!-- Result -->
+<h3 class="mt-3">Calculated Interest: <span id="result"></span></h3>
+
+<script>
+  // Attach event to Calculate button
+  document.getElementById('calcBtn').addEventListener('click', function() {
+    // Get values from sliders
+    const P = parseFloat(document.getElementById('range4').value);       
+    const T = parseFloat(document.getElementById('TimeRate').value);     
+    const R = parseFloat(document.getElementById('interestRate').value); 
+
+    
+    const SI = (P * R * T) / 100;
+
+    document.getElementById('result').textContent = "₹" + SI.toFixed(2);
+
+  });
+</script>
+
+    
+
+</body>
+</html>
